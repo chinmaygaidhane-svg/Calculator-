@@ -1,46 +1,217 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>iPhone Calculator</title>
+    <!-- Google Fonts for crisp SF-style rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
-    <div class="calculator">
-        <input type="text" id="display" disabled >
-        <div class=" buttons">
-            <button class ="fun">C</button>
-            <button class ="fun">DEL</button>
-            <button class ="op">/</button>
-           <button class="op">*</button>
-          
-            <button>7</button>
-            <button>8</button>
-            <button>9</button>
-            <button class ="op">-</button>
-            
-            <button>4</button>
-            <button>5</button>
-            <button>6</button>
-            <button class ="op">+</button>
-            
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
-            <button class ="op">.</button>
-            
-            <button class ="zero">0</button>
-            <button class ="equal">=</button>
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
 
-        </div>
+    <div class="app-wrapper">
+        <!-- Top Toolbar with Mode Toggles -->
+        <header class="app-header">
+            <div class="header-left">
+                <span class="device-badge"> iOS 18</span>
+            </div>
+            <div class="header-controls">
+                <button id="themeToggle" class="icon-pill-btn" title="Toggle Light / Dark Theme" aria-label="Toggle Theme">
+                    <svg id="themeIconSun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg id="themeIconMoon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span id="themeText" class="btn-text">Theme</span>
+                </button>
+
+                <button id="soundToggle" class="icon-pill-btn" title="Toggle Keyboard Clicks" aria-label="Toggle Sound">
+                    <svg id="soundIconOn" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="soundIconOff" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                    <span class="btn-text">Sound</span>
+                </button>
+
+                <button id="modeToggle" class="icon-pill-btn" title="Switch Portrait / Scientific" aria-label="Toggle Scientific Mode">
+                    <svg class="icon rotate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                    <span id="modeText" class="btn-text">Scientific</span>
+                </button>
+
+                <button id="historyToggle" class="icon-pill-btn" title="Calculation History" aria-label="Toggle History">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span class="btn-text">History</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- iPhone Container Device Frame -->
+        <main class="device-chassis" id="deviceChassis">
+            <!-- iOS Status Bar -->
+            <div class="ios-status-bar">
+                <span class="status-time" id="statusTime">9:41</span>
+                <div class="dynamic-island">
+                    <div class="camera-lens"></div>
+                    <div class="sensor-dot"></div>
+                </div>
+                <div class="status-icons">
+                    <!-- Cellular Signal -->
+                    <svg class="status-icon" viewBox="0 0 18 12" fill="currentColor">
+                        <rect x="0" y="8" width="2.5" height="4" rx="0.8"/>
+                        <rect x="4" y="6" width="2.5" height="6" rx="0.8"/>
+                        <rect x="8" y="3.5" width="2.5" height="8.5" rx="0.8"/>
+                        <rect x="12" y="0.5" width="2.5" height="11.5" rx="0.8"/>
+                    </svg>
+                    <!-- Wi-Fi -->
+                    <svg class="status-icon" viewBox="0 0 16 12" fill="currentColor">
+                        <path d="M8 9.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-4.2-3.2a6 6 0 018.4 0 .9.9 0 001.3-1.3 7.8 7.8 0 00-11 0 .9.9 0 101.3 1.3zm-2.8-2.8a10 10 0 0114 0 .9.9 0 001.3-1.3 11.8 11.8 0 00-16.6 0 .9.9 0 001.3 1.3z"/>
+                    </svg>
+                    <!-- Battery -->
+                    <div class="battery-indicator">
+                        <div class="battery-level"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculator Body -->
+            <div class="calculator-container" id="calcContainer">
+                <!-- Display Section -->
+                <div class="display-section" id="displaySection" title="Swipe left or right to backspace">
+                    <div class="expression-breadcrumbs">
+                        <span id="radDegIndicator" class="rad-deg-badge hidden">Rad</span>
+                        <span id="memoryIndicator" class="mem-badge hidden">M</span>
+                        <span id="historyExpression" class="history-expr"></span>
+                    </div>
+                    <div class="main-display-wrapper">
+                        <span id="copyToast" class="copy-toast">Copied!</span>
+                        <div id="display" class="calc-display" tabindex="0">0</div>
+                    </div>
+                    <div class="gesture-hint">Swipe on digits to delete • Click to copy</div>
+                </div>
+
+                <!-- Buttons Layout Grid -->
+                <div class="keypad-layout" id="keypad">
+                    <!-- Scientific Keys Section (Left side in Landscape / Scientific Mode) -->
+                    <div class="scientific-keys" id="scientificKeys">
+                        <!-- Scientific Row 1 -->
+                        <button class="key btn-sci" data-action="paren-open">(</button>
+                        <button class="key btn-sci" data-action="paren-close">)</button>
+                        <button class="key btn-sci" data-action="mc">mc</button>
+                        <button class="key btn-sci" data-action="m-plus">m+</button>
+                        <button class="key btn-sci" data-action="m-minus">m−</button>
+                        <button class="key btn-sci" data-action="mr">mr</button>
+
+                        <!-- Scientific Row 2 -->
+                        <button class="key btn-sci" data-action="2nd" id="btn2nd">2<sup>nd</sup></button>
+                        <button class="key btn-sci" data-action="square">x<sup>2</sup></button>
+                        <button class="key btn-sci" data-action="cube">x<sup>3</sup></button>
+                        <button class="key btn-sci" data-action="power">x<sup>y</sup></button>
+                        <button class="key btn-sci" data-action="exp" id="btnExp">e<sup>x</sup></button>
+                        <button class="key btn-sci" data-action="10pow" id="btn10pow">10<sup>x</sup></button>
+
+                        <!-- Scientific Row 3 -->
+                        <button class="key btn-sci" data-action="reciprocal">1/x</button>
+                        <button class="key btn-sci" data-action="sqrt"><sup>2</sup>√x</button>
+                        <button class="key btn-sci" data-action="cbrt"><sup>3</sup>√x</button>
+                        <button class="key btn-sci" data-action="yroot"><sup>y</sup>√x</button>
+                        <button class="key btn-sci" data-action="ln" id="btnLn">ln</button>
+                        <button class="key btn-sci" data-action="log10" id="btnLog10">log<sub>10</sub></button>
+
+                        <!-- Scientific Row 4 -->
+                        <button class="key btn-sci" data-action="factorial">x!</button>
+                        <button class="key btn-sci" data-action="sin" id="btnSin">sin</button>
+                        <button class="key btn-sci" data-action="cos" id="btnCos">cos</button>
+                        <button class="key btn-sci" data-action="tan" id="btnTan">tan</button>
+                        <button class="key btn-sci" data-action="constant-e">e</button>
+                        <button class="key btn-sci" data-action="ee">EE</button>
+
+                        <!-- Scientific Row 5 -->
+                        <button class="key btn-sci" data-action="rad-deg" id="btnRadDeg">Rad</button>
+                        <button class="key btn-sci" data-action="sinh" id="btnSinh">sinh</button>
+                        <button class="key btn-sci" data-action="cosh" id="btnCosh">cosh</button>
+                        <button class="key btn-sci" data-action="tanh" id="btnTanh">tanh</button>
+                        <button class="key btn-sci" data-action="constant-pi">π</button>
+                        <button class="key btn-sci" data-action="rand">Rand</button>
+                    </div>
+
+                    <!-- Standard Keypad (Portrait 4 columns / Right side of Scientific) -->
+                    <div class="standard-keys">
+                        <!-- Row 1 -->
+                        <button class="key btn-function" data-action="clear" id="btnClear">AC</button>
+                        <button class="key btn-function" data-action="negate">±</button>
+                        <button class="key btn-function" data-action="percent">%</button>
+                        <button class="key btn-operator" data-action="divide" data-op="÷">÷</button>
+
+                        <!-- Row 2 -->
+                        <button class="key btn-number" data-digit="7">7</button>
+                        <button class="key btn-number" data-digit="8">8</button>
+                        <button class="key btn-number" data-digit="9">9</button>
+                        <button class="key btn-operator" data-action="multiply" data-op="×">×</button>
+
+                        <!-- Row 3 -->
+                        <button class="key btn-number" data-digit="4">4</button>
+                        <button class="key btn-number" data-digit="5">5</button>
+                        <button class="key btn-number" data-digit="6">6</button>
+                        <button class="key btn-operator" data-action="subtract" data-op="−">−</button>
+
+                        <!-- Row 4 -->
+                        <button class="key btn-number" data-digit="1">1</button>
+                        <button class="key btn-number" data-digit="2">2</button>
+                        <button class="key btn-number" data-digit="3">3</button>
+                        <button class="key btn-operator" data-action="add" data-op="+">+</button>
+
+                        <!-- Row 5 -->
+                        <button class="key btn-number btn-zero" data-digit="0"><span>0</span></button>
+                        <button class="key btn-number" data-digit=".">.</button>
+                        <button class="key btn-operator btn-equal" data-action="equals">=</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- iOS Home Indicator -->
+            <div class="ios-home-bar"></div>
+        </main>
+
+        <!-- History Drawer Modal -->
+        <aside class="history-drawer hidden" id="historyDrawer">
+            <div class="drawer-header">
+                <h3>Calculation History</h3>
+                <div class="drawer-actions">
+                    <button id="clearHistoryBtn" class="drawer-action-btn">Clear</button>
+                    <button id="closeHistoryBtn" class="drawer-close-btn">&times;</button>
+                </div>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">No calculations yet</div>
+            </div>
+        </aside>
     </div>
+
     <script src="script.js"></script>
 </body>
-
 </html>
-
-
- 
-             
